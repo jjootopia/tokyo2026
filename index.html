@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 도쿄 가족 여행 가이드 (엄마 · 한나 · 한솔)</title>
+  <style>
+    :root {
+      --bg: #F6F1EA;
+      --card: #FFFFFF;
+      --card-sub: #EFE8DE;
+      --burgundy: #6E1E24;
+      --burgundy-dark: #4A1216;
+      --accent: #C86D51;
+      --text: #2D2622;
+      --text-muted: #6E625B;
+      --border: #E2D9CE;
+      --badge-bg: #F3E4E0;
+      --badge-text: #7A2B26;
+      --map-btn-bg: #E6F4EA;
+      --map-btn-text: #1B6E3A;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 84px;
+    }
+
+    .app-container {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg);
+      position: relative;
+    }
+
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(246, 241, 234, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 12px;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .top-nav::-webkit-scrollbar { display: none; }
+    .top-nav button {
+      background: none;
+      border: none;
+      padding: 13px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      border-bottom: 2.5px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .top-nav button.active {
+      color: var(--burgundy);
+      border-bottom-color: var(--burgundy);
+    }
+
+    .content { padding: 16px; }
+    .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .hero-card {
+      background: linear-gradient(135deg, var(--burgundy), var(--burgundy-dark));
+      color: #fff;
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(74, 18, 22, 0.16);
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .hero-card h1 { font-size: 21px; font-weight: 800; line-height: 1.3; margin-bottom: 6px; }
+    .hero-card p { font-size: 13px; color: rgba(255,255,255,0.88); }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .summary-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+    .summary-box .label { font-size: 11px; color: var(--text-muted); margin-bottom: 3px; }
+    .summary-box .val { font-size: 12.5px; font-weight: 700; color: var(--burgundy); }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(45, 38, 34, 0.04);
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--burgundy);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .card-title-left { display: flex; align-items: center; gap: 6px; }
+    .live-pill {
+      font-size: 10px;
+      font-weight: 700;
+      background: #E6F4EA;
+      color: #1B6E3A;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .flight-box {
+      background: #FAF7F2;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+    }
+    .flight-box:last-child { margin-bottom: 0; }
+    .flight-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    .flight-badge {
+      background: var(--burgundy);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .flight-badge.ke { background: #1B6E9E; }
+    .flight-time { font-size: 14px; font-weight: 800; color: var(--text); }
+
+    .day-banner {
+      background: linear-gradient(135deg, #7A2329, #491216);
+      color: #fff;
+      border-radius: 18px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 6px 16px rgba(73, 18, 22, 0.18);
+    }
+    .day-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .day-banner h2 { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+    .day-banner p { font-size: 12px; color: rgba(255,255,255,0.88); line-height: 1.4; }
+
+    .map-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 10px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(45, 38, 34, 0.05);
+    }
+    .map-frame-wrap {
+      width: 100%;
+      height: 250px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #EFE8DE;
+    }
+    .map-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .legend-btn {
+      background: var(--card-sub);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+    .legend-btn.active {
+      background: var(--burgundy);
+      color: #fff;
+      border-color: var(--burgundy);
+    }
+    .legend-btn.hotel.active {
+      background: #1B6E3A;
+      color: #fff;
+      border-color: #1B6E3A;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 24px;
+      margin: 12px 0 6px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 10px;
+      bottom: 10px;
+      width: 2px;
+      background: #D8C7B8;
+    }
+    .tl-transit {
+      position: relative;
+      margin: -8px 0 12px 0;
+      padding: 4px 10px;
+      display: inline-block;
+      background: #EFE8DE;
+      color: #6E1E24;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 999px;
+      border: 1px solid #E2D9CE;
+    }
+    .tl-item { position: relative; margin-bottom: 18px; }
+    .tl-dot {
+      position: absolute;
+      left: -24px;
+      top: 4px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #fff;
+      border: 3px solid var(--burgundy);
+    }
+    .tl-dot.filled {
+      background: var(--burgundy);
+      box-shadow: 0 0 0 3px rgba(110, 30, 36, 0.18);
+    }
+    .tl-time {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 8px;
+      margin-bottom: 5px;
+    }
+    .tl-title { font-size: 15px; font-weight: 800; color: var(--text); margin-bottom: 3px; }
+    .tl-desc { font-size: 13px; color: var(--text-muted); margin-bottom: 7px; }
+    .tl-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .btn-map {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--map-btn-bg);
+      color: var(--map-btn-text);
+      text-decoration: none;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+    .tag {
+      display: inline-block;
+      background: var(--card-sub);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .tag.reserved { background: #FFF0DB; color: #A05A00; }
+
+    .food-pick-box {
+      background: #FAF7F2;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      font-size: 12.5px;
+    }
+    .food-pick-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px dashed #DFD4C8;
+      gap: 8px;
+    }
+    .food-pick-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .food-pick-item strong { color: var(--burgundy); }
+
+    /* Meal Summary Table (Days horizontal, Meals vertical) */
+    .meal-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      table-layout: fixed;
+    }
+    .meal-table th, .meal-table td {
+      border: 1px solid var(--border);
+      padding: 10px 7px;
+      text-align: left;
+      vertical-align: top;
+      word-break: keep-all;
+    }
+    .meal-table th {
+      background: var(--card-sub);
+      color: var(--burgundy);
+      font-weight: 800;
+      text-align: center;
+    }
+    .meal-table th.corner-col { width: 52px; }
+    .meal-table td.meal-col {
+      font-weight: 800;
+      color: var(--burgundy);
+      background: #FAF7F2;
+      text-align: center;
+      vertical-align: middle;
+    }
+    .meal-sub { font-size: 10.5px; color: var(--text-muted); display: block; margin-top: 3px; line-height: 1.35; }
+    .meal-tbd { color: #8C7E75; font-weight: 600; }
+
+    .rule-list { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 13px; }
+    .rule-list li {
+      background: #FAF7F2;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 11px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .rule-badge {
+      background: var(--burgundy);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .rule-badge.mind { background: #2D6A4F; }
+
+    .check-progress-wrap { background: var(--card-sub); border-radius: 999px; height: 10px; overflow: hidden; margin: 8px 0 4px; }
+    .check-progress-bar { height: 100%; background: linear-gradient(90deg, var(--accent), var(--burgundy)); width: 0%; transition: width 0.25s ease; }
+    .check-item { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-bottom: 1px solid #F0E8DE; cursor: pointer; font-size: 13.5px; }
+    .check-item:last-child { border-bottom: none; }
+    .check-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--burgundy); cursor: pointer; }
+    .check-item.done span { text-decoration: line-through; color: #9A8D84; }
+
+    .weather-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .w-box { background: #FAF7F2; border: 1px solid var(--border); border-radius: 12px; padding: 10px 6px; text-align: center; }
+    .w-day { font-size: 11px; color: var(--text-muted); font-weight: 700; }
+    .w-icon { font-size: 20px; margin: 4px 0; }
+    .w-temp { font-size: 12.5px; font-weight: 800; color: var(--burgundy); }
+    .w-sub { font-size: 10.5px; color: var(--text-muted); }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 0 10px;
+      z-index: 1000;
+    }
+    .bottom-nav button {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .bottom-nav button.active { color: var(--burgundy); }
+    .bottom-nav .ico { font-size: 16px; }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <nav class="top-nav" id="topNav">
+      <button class="active" data-tab="overview">한눈에</button>
+      <button data-tab="meals">식사표</button>
+      <button data-tab="day1">Day 1</button>
+      <button data-tab="day2">Day 2</button>
+      <button data-tab="day3">Day 3</button>
+      <button data-tab="rules">계명·역할</button>
+      <button data-tab="prep">준비물</button>
+    </nav>
+
+    <div class="content">
+      <!-- ==================== OVERVIEW TAB ==================== -->
+      <section class="tab-panel active" id="tab-overview">
+        <div class="hero-card">
+          <div class="hero-badge">2026.12.28 (월) ~ 12.30 (수) · 엄마 · 한나 · 한솔</div>
+          <h1>도쿄 2박 3일 연말 여행</h1>
+          <p>숙소: Hotel New Otani Tokyo (4-1 Kioicho, Chiyoda City)</p>
+        </div>
+
+        <div class="summary-grid">
+          <div class="summary-box">
+            <div class="label">귀국편 (한솔)</div>
+            <div class="val">KE2110 20:05</div>
+          </div>
+          <div class="summary-box">
+            <div class="label">여행 인원</div>
+            <div class="val">3명</div>
+          </div>
+          <div class="summary-box">
+            <div class="label">예약 식당</div>
+            <div class="val">푸쿠 야키토리</div>
+          </div>
+        </div>
+
+        <!-- Flight Info -->
+        <div class="card">
+          <div class="card-title"><span class="card-title-left">✈️ 항공편 일정 (12/28 출발 · 12/30 귀국)</span></div>
+          <div class="flight-box">
+            <div class="flight-header">
+              <span class="flight-badge">엄마 · 한나 (출국)</span>
+              <span>ANA NH862 · 김포 → 하네다</span>
+            </div>
+            <div class="flight-time">07:45 → 09:45 (2시간)</div>
+            <div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">도착 후 Hotel New Otani 짐 보관 → Standing Sushi Bar 이동 (기내식 제공)</div>
+          </div>
+          <div class="flight-box">
+            <div class="flight-header">
+              <span class="flight-badge ke">한솔 (출국)</span>
+              <span>KE2101 (B787-10) · 김포 → 하네다 T3</span>
+            </div>
+            <div class="flight-time">09:00 → 11:05 (2시간 5분)</div>
+            <div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">일반석 스탠다드(U) · 입국 후 <strong>Standing Sushi Bar</strong>에서 엄마·한나와 합류!</div>
+          </div>
+          <div class="flight-box">
+            <div class="flight-header">
+              <span class="flight-badge">엄마 · 한나 (귀국 12/30)</span>
+              <span>ANA NH867 · 하네다 → 김포</span>
+            </div>
+            <div class="flight-time">20:00 → 22:30 (2시간 30분)</div>
+          </div>
+          <div class="flight-box">
+            <div class="flight-header">
+              <span class="flight-badge ke">한솔 (귀국 12/30)</span>
+              <span>KE2110 (B787-10) · 하네다 T3 → 김포</span>
+            </div>
+            <div class="flight-time">20:05 → 22:35 (2시간 30분)</div>
+            <div style="font-size:11.5px; color:var(--text-muted); margin-top:2px;">좌석 42A · 일반석(L) (기내식 제공)</div>
+          </div>
+        </div>
+
+        <!-- Live JMA Weather -->
+        <div class="card">
+          <div class="card-title">
+            <span class="card-title-left">🌤️ 도쿄 날씨 (일본 기상청 JMA 연동)</span>
+            <span class="live-pill" id="weatherStatus">연동 중...</span>
+          </div>
+          <div class="weather-grid" id="weatherGrid">
+            <div class="w-box">
+              <div class="w-day">12/28 (월)</div>
+              <div class="w-icon">☀️</div>
+              <div class="w-temp">--° / --°</div>
+              <div class="w-sub">불러오는 중</div>
+            </div>
+            <div class="w-box">
+              <div class="w-day">12/29 (화)</div>
+              <div class="w-icon">⛅</div>
+              <div class="w-temp">--° / --°</div>
+              <div class="w-sub">불러오는 중</div>
+            </div>
+            <div class="w-box">
+              <div class="w-day">12/30 (수)</div>
+              <div class="w-icon">☀️</div>
+              <div class="w-temp">--° / --°</div>
+              <div class="w-sub">불러오는 중</div>
+            </div>
+          </div>
+          <p style="font-size:11.5px; color:var(--text-muted); margin-top:8px;">
+            일본 기상청(JMA) 공식 예보 데이터를 실시간으로 가져옵니다.
+            <a href="https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=130000" target="_blank" style="color:var(--burgundy); font-weight:700; text-decoration:none;">기상청 원문 보기 ↗</a>
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== MEALS SUMMARY TAB ==================== -->
+      <section class="tab-panel" id="tab-meals">
+        <div class="hero-card" style="padding:16px 18px;">
+          <div class="hero-badge">확정된 식사만 한눈에 보기</div>
+          <h1 style="font-size:19px;">3일간 확정 식사표</h1>
+          <p>1~3일차(가로) · 아침/점심/저녁(세로)</p>
+        </div>
+
+        <div class="card" style="padding:12px;">
+          <table class="meal-table">
+            <thead>
+              <tr>
+                <th class="corner-col">구분</th>
+                <th>Day 1<br/><span style="font-weight:600; font-size:10.5px;">12/28(월)</span></th>
+                <th>Day 2<br/><span style="font-weight:600; font-size:10.5px;">12/29(화)</span></th>
+                <th>Day 3<br/><span style="font-weight:600; font-size:10.5px;">12/30(수)</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="meal-col">아침</td>
+                <td>
+                  <strong>기내식</strong>
+                  <span class="meal-sub">ANA NH862 · KE2101</span>
+                </td>
+                <td>
+                  <strong>코메다 커피</strong>
+                  <span class="meal-sub">아카사카 히토쓰기도리점</span>
+                </td>
+                <td>
+                  <span class="meal-tbd">미정</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="meal-col">점심</td>
+                <td>
+                  <strong>Standing Sushi Bar</strong>
+                  <span class="meal-sub">스시 (3명 합류)</span>
+                </td>
+                <td>
+                  <strong>SUBA VS</strong>
+                  <span class="meal-sub">소바 (필수)</span>
+                </td>
+                <td>
+                  <span class="meal-tbd">미정</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="meal-col">저녁</td>
+                <td>
+                  <strong>hakbo</strong>
+                  <span class="meal-sub">이자카야</span>
+                </td>
+                <td>
+                  <strong>스미비 쿠시야끼 후꾸</strong>
+                  <span class="meal-sub">야키토리 (예약 완료)</span>
+                </td>
+                <td>
+                  <strong>기내식</strong>
+                  <span class="meal-sub">ANA NH867 · KE2110</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== DAY 1 TAB ==================== -->
+      <section class="tab-panel" id="tab-day1">
+        <div class="day-banner">
+          <div class="day-circle">D1</div>
+          <div>
+            <h2>12월 28일 월요일 · 합류와 야경</h2>
+            <p>각자 입국(기내식) → Standing Sushi Bar 합류 → 센소지 → 아메요코 → 긴자 식스 루프탑 → 마루노우치 → hakbo</p>
+          </div>
+        </div>
+
+        <div class="map-card">
+          <div class="map-frame-wrap">
+            <iframe id="iframe-day1" src="https://maps.google.com/maps?q=Hotel+New+Otani+Tokyo,+4-1+Kioicho,+Chiyoda+City,+Tokyo&t=&z=14&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe>
+          </div>
+          <div class="map-legend">
+            <button class="legend-btn hotel active" onclick="setMap(1, 'Hotel New Otani Tokyo, 4-1 Kioicho, Chiyoda City, Tokyo', this)">🏨 뉴 오타니</button>
+            <button class="legend-btn" onclick="setMap(1, 'Standing Sushi Bar Tokyo Asakusa', this)">1. 스시바</button>
+            <button class="legend-btn" onclick="setMap(1, 'Senso-ji Tokyo', this)">2. 센소지</button>
+            <button class="legend-btn" onclick="setMap(1, 'Ameyoko Market Tokyo', this)">3. 아메요코</button>
+            <button class="legend-btn" onclick="setMap(1, 'GINZA SIX Tokyo', this)">4. 긴자 식스</button>
+            <button class="legend-btn" onclick="setMap(1, 'Marunouchi Nakadori Tokyo', this)">5. 마루노우치</button>
+            <button class="legend-btn" onclick="setMap(1, 'hakbo Tokyo', this)">6. hakbo</button>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot filled"></div>
+            <div class="tl-time">09:45 (엄마·한나) / 11:05 (한솔)</div>
+            <div class="tl-title">하네다 T3 도착 · 호텔 짐 보관</div>
+            <div class="tl-desc">엄마·한나(ANA NH862) 09:45 도착 후 <strong>Hotel New Otani Tokyo</strong>(4-1 Kioicho)에 짐 보관. 한솔(KE2101)은 11:05 도착 후 스시바로 바로 이동합니다.</div>
+          </div>
+
+          <div class="tl-transit">🚕 호텔 → 스시바 (택시 ~15분 / 지하철 ~25분)</div>
+          <div class="tl-item">
+            <div class="tl-dot filled"></div>
+            <div class="tl-time">점심 (합류 지점)</div>
+            <div class="tl-title">Standing Sushi Bar (시장 근처)</div>
+            <div class="tl-desc">3명이 스시바에서 합류해 신선하게 첫 끼를 즐깁니다.</div>
+            <div class="tl-actions">
+              <span class="tag">🍣 합류·식사</span>
+              <a class="btn-map" href="https://www.google.com/maps/search/?api=1&query=Standing+Sushi+Bar+Tokyo" target="_blank">🗺️ 구글지도</a>
+            </div>
+          </div>
+
+          <div class="tl-transit">🚶 스시바 → 센소지 도보 ~5분 · 센소지 → 아메요코 (택시 ~10분 / 전철 ~15분)</div>
+          <div class="tl-item">
+            <div class="tl-dot filled"></div>
+            <div class="tl-time">오후</div>
+            <div class="tl-title">센소지 &amp; 아메요코 시장</div>
+            <div class="tl-desc">센소지 참배 후 아메요코 시장 구경.</div>
+          </div>
+
+          <div class="tl-transit">🚇 아메요코 → 긴자 식스 (긴자선 ~15분 / 택시 ~15분) · 긴자 → 마루노우치 (도보 ~10분)</div>
+          <div class="tl-item">
+            <div class="tl-dot filled"></div>
+            <div class="tl-time">해 질 녘</div>
+            <div class="tl-title">긴자 식스 루프탑 → 마루노우치 나카도리</div>
+            <div class="tl-desc">긴자 식스 옥상 정원에서 도쿄타워 조망 후 마루노우치 나카도리 일루미네이션 산책.</div>
+          </div>
+
+          <div class="tl-transit">🚶 마루노우치 → hakbo / 도쿄역 (도보 ~5~10분) · 식사 후 호텔 (택시 ~10분)</div>
+          <div class="tl-item">
+            <div class="tl-dot filled"></div>
+            <div class="tl-time">저녁</div>
+            <div class="tl-title">hakbo (薄暮 ハクボ)</div>
+            <div class="tl-desc">일루미네이션 후 저녁 식사 → 도쿄역 야경 보고 호텔 복귀.</div>
+            <div class="food-pick-box">
+              <div style="font-weight:800; margin-bottom:4px; color:var(--text);">🍽️ 1일차 동선 맞춤 추천 (중복 없는 메뉴)</div>
+              <div class="food-pick-item">
+                <div><strong>우에노 · 도쿄 몬자 클럽 오다시</strong><span class="meal-sub">아메요코 시장 기준 <strong>도보 ~2~5분</strong> · 철판 몬자야끼</span></div>
+                <a class="btn-map" href="https://www.google.com/maps/search/?api=1&query=Tokyo+Monja+Club+Odashi+Ueno" target="_blank">지도</a>
+              </div>
+              <div class="food-pick-item">
+                <div><strong>츠키지/긴자권 · Sumibiyakihorumon Gu</strong><span class="meal-sub">긴자 식스 기준 <strong>도보 ~10~15분 / 택시 ~5분</strong> · 야키니쿠/호르몬</span></div>
+                <a class="btn-map" href="https://www.google.com/maps/search/?api=1&query=Sumibiyakihorumon+Gu+Tsukijiten" target="_blank">지도</a>
+              </div>
+              <div class="food-pick-item">
+                <div><strong>마루노우치 · 히가시야 만</strong><span class="meal-sub">마루노우치 나카도리 기준 <strong>도보 ~3~5분</strong> · 디저트/떡</span></div>
+                <a class="btn-map" href="https://www.google.com/maps/search/?api=1&query=HIGASHIYA+man+Marunouchi" target="_blank">지도</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== DAY 2 TAB ==================== -->
+      <section class="tab-panel" id="tab-day2">
+        <div class="day-banner">
+          <div class="day-circle">D2</div>
+          <div>
+            <h2>12월 29일 화요일 · 시부야와 요요기</h2>
+            <p>코메다 커피(아카사카점) → 스투시 → SUBA VS 소바 → 요요기하치만 → 메이지 신궁 → 푸쿠 야키토리</p>
+          </div>
+        </div>
+
+        <div class="map-card">
+          <div class="map-frame-wrap">
+            <iframe id="iframe-day2" src="https://maps.google.com/maps?q=Komeda%27s+Coffee+Akasaka+4-3-6+Minato+Tokyo&t=&z=14&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe>
+          </div>
+          <div class="map-legend">
+            <button class="legend-btn hotel active" onclick="setMap(2, 'Hotel New Otani Tokyo, 4-1 Kioicho, Chiyoda City, Tokyo', this)">🏨 뉴 오타니</button>
+            <button class="legend-btn" onclick="setMap(2, 'Komeda Coffee Akasaka 4-3-6 Minato Tokyo', this)">1. 코메다 아카사카</button>
+            <button class="legend-btn" onclick="setMap(2, 'Stussy Shibuya Chapter', this)">2. 스투시</button>
+            <button class="legend-btn" onclick="setMap(2, 'SUBA VS Tokyo', this)">3. SUBA VS</button>
+            <button class="legend-btn" onclick="setMap(2, 'Meiji Jingu Tokyo', this)">4. 메이지 신궁</button>
+            <button class="legend-btn" onclick="setMap(2, 'FUKU Yakitori Tokyo', this)">5. 푸쿠 야키토리</button>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot filled"></div>
+            <div class="tl-time">10:00 이전 도착</div>
+            <div class="tl-title">코메다 커피 (아카사카 히토쓰기도리점)</div>
+            <div class="tl-desc">Hotel New Otani에서 가장 가까운 지점 (Akasaka 4-3-6, 07:00~23:00).</div>
+          </div>
+
+          <div class="tl-transit">🚶 호텔 → 코메다 아카사카 (도보 ~10분 / 택시 ~5분) → 시부야 스투시 (택시 ~15분 / 긴자선 ~15분)</div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-time">오전</div>
+            <div class="tl-title">Stüssy Shibuya Chapter &amp; 상점 구경</div>
+            <div class="tl-desc">시부야 스투시, mont-bell Shibuya, StandardProducts 등 구경.</div>
+          </div>
+
+          <div class="tl-transit">🚶 스투시 → SUBA VS (도보 ~5~8분)</div>
+          <div class="tl-item">
+            <div class="tl-dot filled"></div>
+            <div class="tl-time">점심 (필수)</div>
+            <div class="tl-title">SUBA VS (소바 전문점)</div>
+            <div class="tl-desc">2일차 필수 점심 코스!</div>
+          </div>
+
+          <div class="tl-transit">🚇 SUBA VS → 요요기하치만 (전철 ~10분 / 택시 ~10분) → 메이지 신궁 (도보 ~10분)</div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-time">오후</div>
+            <div class="tl-title">요요기 하치만(신사·성당·파크) → 메이지 신궁</div>
+            <div class="tl-desc">요요기 일대 산책 후 요요기역 방면으로 이동.</div>
+          </div>
+
+          <div class="tl-transit">🚇 메이지 신궁(요요기역) → 푸쿠 야키토리 (택시 ~15분 / 전철 ~15분)</div>
+          <div class="tl-item">
+            <div class="tl-dot filled"></div>
+            <div class="tl-time">저녁 (예약 완료)</div>
+            <div class="tl-title">스미비 쿠시야끼 후꾸 (FUKU Yakitori)</div>
+            <div class="tl-desc">사전 예약된 화요일 저녁 야키토리 맛집!</div>
+            <div class="tl-actions"><span class="tag reserved">📞 예약완료</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== DAY 3 TAB ==================== -->
+      <section class="tab-panel" id="tab-day3">
+        <div class="day-banner">
+          <div class="day-circle">D3</div>
+          <div>
+            <h2>12월 30일 수요일 · 쇼핑과 귀국</h2>
+            <p>호텔 체크아웃 → 아오야마 플리츠 플리즈 → 신주쿠/오모테산도 맛집 → 하네다 공항(20:00/20:05 출발)</p>
+          </div>
+        </div>
+
+        <div class="map-card">
+          <div class="map-frame-wrap">
+            <iframe id="iframe-day3" src="https://maps.google.com/maps?q=PLEATS+PLEASE+ISSEY+MIYAKE+AOYAMA&t=&z=14&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe>
+          </div>
+          <div class="map-legend">
+            <button class="legend-btn hotel active" onclick="setMap(3, 'Hotel New Otani Tokyo, 4-1 Kioicho, Chiyoda City, Tokyo', this)">🏨 뉴 오타니</button>
+            <button class="legend-btn" onclick="setMap(3, 'PLEATS PLEASE ISSEY MIYAKE AOYAMA', this)">1. 플리츠플리즈</button>
+            <button class="legend-btn" onclick="setMap(3, 'Udon Shin Shinjuku', this)">2. 우동 신</button>
+            <button class="legend-btn" onclick="setMap(3, 'Tonchinkan Shinjuku', this)">3. 톤친칸</button>
+            <button class="legend-btn" onclick="setMap(3, 'Isetan Shinjuku', this)">4. 이세탄 신주쿠</button>
+            <button class="legend-btn" onclick="setMap(3, 'Haneda Airport Terminal 3', this)">5. 하네다 T3</button>
+          </div>
+        </div>
+
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot filled"></div>
+            <div class="tl-time">09:00 ~ 10:30</div>
+            <div class="tl-title">호텔 일본 정원 산책 · 체크아웃</div>
+            <div class="tl-desc">짐은 호텔 프론트에 보관하고 가볍게 출발합니다.</div>
+          </div>
+
+          <div class="tl-transit">🚕 호텔 → 플리츠 플리즈 아오야마 (택시 ~10분 / 긴자선 ~15분)</div>
+          <div class="tl-item">
+            <div class="tl-dot filled"></div>
+            <div class="tl-time">10:45 ~ 12:30</div>
+            <div class="tl-title">아오야마 플리츠 플리즈 &amp; 미 이세이 미야케</div>
+            <div class="tl-desc">엄마가 보고 싶어 하시는 주름진 옷 집중 쇼핑! (※ 긴자점은 폐업했으니 반드시 아오야마점으로 방문하세요.)</div>
+          </div>
+
+          <div class="tl-transit">🚕 아오야마 → 신주쿠 (택시 ~15분 / 전철 ~15~20분) · 우동 신/톤친칸/아후리 (신주쿠역 도보 ~5~10분)</div>
+          <div class="tl-item">
+            <div class="tl-dot filled"></div>
+            <div class="tl-time">12:45 ~ 15:30</div>
+            <div class="tl-title">신주쿠 · 오모테산도 점심 &amp; 쇼핑 마무리</div>
+            <div class="food-pick-box">
+              <div style="font-weight:800; margin-bottom:4px; color:var(--text);">🍽️ 저장 목록 중 3일차 추천 (중복 없는 메뉴)</div>
+              <div class="food-pick-item">
+                <div><strong>우동 신 (신주쿠)</strong><span class="meal-sub">신주쿠역 기준 <strong>도보 ~7분</strong> · 탱글한 수타 우동</span></div>
+                <a class="btn-map" href="https://www.google.com/maps/search/?api=1&query=Udon+Shin+Shinjuku" target="_blank">지도</a>
+              </div>
+              <div class="food-pick-item">
+                <div><strong>톤친칸 (신주쿠)</strong><span class="meal-sub">신주쿠역 기준 <strong>도보 ~5분</strong> · 가성비 노포 돈까스</span></div>
+                <a class="btn-map" href="https://www.google.com/maps/search/?api=1&query=Tonchinkan+Shinjuku" target="_blank">지도</a>
+              </div>
+              <div class="food-pick-item">
+                <div><strong>아후리 라멘 (신주쿠점)</strong><span class="meal-sub">신주쿠역 기준 <strong>도보 ~5~8분</strong> · 유자 시오 라멘</span></div>
+                <a class="btn-map" href="https://www.google.com/maps/search/?api=1&query=AFURI+Shinjuku" target="_blank">지도</a>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="tl-transit">🚕 신주쿠 → 호텔 짐 픽업 (택시 ~15분) → 하네다 T3 (택시 ~30~40분 / 리무진 ~45분)</div>
+          <div class="tl-item">
+            <div class="tl-dot filled"></div>
+            <div class="tl-time">16:00 ~ 20:05</div>
+            <div class="tl-title">호텔 짐 픽업 → 하네다 T3 → 귀국편 출발</div>
+            <div class="tl-desc">엄마·한나(ANA NH867) 20:00 → 22:30 / 한솔(KE2110) 20:05 → 22:35 김포 도착 (기내식 제공).</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== RULES & ROLES TAB ==================== -->
+      <section class="tab-panel" id="tab-rules">
+        <div class="card">
+          <div class="card-title"><span class="card-title-left">🎭 3인 가족 여행 역할 분담</span></div>
+          <div style="display:flex; flex-direction:column; gap:8px; font-size:13px;">
+            <div style="background:#FAF7F2; padding:10px 12px; border-radius:12px; border:1px solid var(--border);">
+              <strong style="color:var(--burgundy);">👩 엄마 (VIP 게스트)</strong><br/>
+              하고픈 것·먹고픈 것 편하게 말하기!
+            </div>
+            <div style="background:#FAF7F2; padding:10px 12px; border-radius:12px; border:1px solid var(--border);">
+              <strong style="color:var(--burgundy);">🧭 한나 &amp; 한솔 (총무 · 가이드 · 찍사)</strong><br/>
+              길 안내 및 택시 호출, 푸쿠 야키토리 예약 확인, 카드/교통패스 챙기기, 엄마 사진 많이 찍어드리기!
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="card-title-left">🚫 자식 여행 계명 (한나 · 한솔)</span></div>
+          <ul class="rule-list">
+            <li><span class="rule-badge">금지</span>맛집 줄서기 30분 이상 금지</li>
+            <li><span class="rule-badge">금지</span>똑같은 거 물어본다고 짜증내기 금지</li>
+            <li><span class="rule-badge">금지</span>못 알아 듣는 줄임말 금지</li>
+            <li><span class="rule-badge">금지</span>음식사진 찍겠다고 다 나올때까지 기다려 금지</li>
+            <li><span class="rule-badge">금지</span>엄마는 몰라도 돼 금지</li>
+            <li><span class="rule-badge">금지</span>조금만 더 가면 돼 금지</li>
+            <li><span class="rule-badge">금지</span>다시는 같이 여행 안올거야 금지</li>
+            <li><span class="rule-badge">금지</span>아 원래 이런거야 금지</li>
+            <li><span class="rule-badge">금지</span>왜 이렇게 늦게/빨리 걸어 금지</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="card-title-left">🚫 부모님 여행 계명 (엄마)</span></div>
+          <ul class="rule-list">
+            <li><span class="rule-badge">금지</span>아직 멀었냐 금지</li>
+            <li><span class="rule-badge">금지</span>줄 계속 서야되냐 금지</li>
+            <li><span class="rule-badge">금지</span>이 돈이면 집에서 해먹는 게 낫다 금지</li>
+            <li><span class="rule-badge">금지</span>이거 무슨 맛으로 먹냐 금지</li>
+            <li><span class="rule-badge">금지</span>이거 한국돈으로 얼마냐 금지</li>
+            <li><span class="rule-badge">금지</span>돈 아깝다 금지</li>
+            <li><span class="rule-badge">금지</span>여기 젊은애들이나 오는데 아니냐 금지</li>
+            <li><span class="rule-badge">금지</span>쇼핑하러 가서 눈치주기 금지</li>
+            <li><span class="rule-badge">금지</span>겨우 이거 보러왔냐 금지</li>
+            <li><span class="rule-badge">금지</span>물이 제일 맛있다 금지</li>
+            <li><span class="rule-badge">금지</span>다른 사람 가리키며 삿대질 금지</li>
+            <li><span class="rule-badge">금지</span>말없이 혼자 사라지기 금지</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ==================== PREP & TIPS TAB ==================== -->
+      <section class="tab-panel" id="tab-prep">
+        <div class="card">
+          <div class="card-title"><span class="card-title-left">🎒 준비물 체크리스트 (<span id="checkCount">0/12</span>)</span></div>
+          <div class="check-progress-wrap">
+            <div class="check-progress-bar" id="checkBar"></div>
+          </div>
+          <div id="checklistContainer" style="margin-top:8px;">
+            <label class="check-item"><input type="checkbox" data-id="c1"><span>여권 (유효기간 6개월 이상 확인)</span></label>
+            <label class="check-item"><input type="checkbox" data-id="c2"><span>트래블로그 / 트래블월렛 &amp; 비상용 카드</span></label>
+            <label class="check-item"><input type="checkbox" data-id="c3"><span>모바일 Suica / PASMO 교통카드 준비</span></label>
+            <label class="check-item"><input type="checkbox" data-id="c4"><span>소액 엔화 현금 (센소지·아메요코 시장용)</span></label>
+            <label class="check-item"><input type="checkbox" data-id="c5"><span>110V 돼지코 어댑터 &amp; 멀티탭</span></label>
+            <label class="check-item"><input type="checkbox" data-id="c6"><span>보조배터리 &amp; 충전 케이블</span></label>
+            <label class="check-item"><input type="checkbox" data-id="c7"><span>이심(eSIM) / 유심 / 로밍 확인</span></label>
+            <label class="check-item"><input type="checkbox" data-id="c8"><span>경량 패딩·머플러·장갑 (야경 산책용)</span></label>
+            <label class="check-item"><input type="checkbox" data-id="c9"><span>핫팩 (1일 1~2개 넉넉히)</span></label>
+            <label class="check-item"><input type="checkbox" data-id="c10"><span>편한 운동화 (발 피로 최소화)</span></label>
+            <label class="check-item"><input type="checkbox" data-id="c11"><span>상비약 (소화제, 두통약, 밴드)</span></label>
+            <label class="check-item"><input type="checkbox" data-id="c12"><span>푸쿠 야키토리 예약 내역 캡처</span></label>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="bottom-nav" id="bottomNav">
+      <button class="active" data-tab="overview"><span class="ico">🏠</span><span>한눈에</span></button>
+      <button data-tab="meals"><span class="ico">🍽️</span><span>식사표</span></button>
+      <button data-tab="day1"><span class="ico">📅</span><span>Day 1</span></button>
+      <button data-tab="day2"><span class="ico">📍</span><span>Day 2</span></button>
+      <button data-tab="day3"><span class="ico">🛍️</span><span>Day 3</span></button>
+      <button data-tab="rules"><span class="ico">📜</span><span>계명</span></button>
+      <button data-tab="prep"><span class="ico">🎒</span><span>준비물</span></button>
+    </div>
+  </div>
+
+  <script>
+    const topBtns = document.querySelectorAll('#topNav button');
+    const bottomBtns = document.querySelectorAll('#bottomNav button');
+    const panels = document.querySelectorAll('.tab-panel');
+
+    function setMap(dayNum, query, btn) {
+      const iframe = document.getElementById('iframe-day' + dayNum);
+      iframe.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(query) + '&t=&z=15&ie=UTF8&iwloc=&output=embed';
+      const parent = btn.parentElement;
+      parent.querySelectorAll('.legend-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function switchTab(tabId) {
+      topBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      bottomBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      panels.forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabId));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    topBtns.forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+    bottomBtns.forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+    async function loadJmaWeather() {
+      const statusEl = document.getElementById('weatherStatus');
+      const gridEl = document.getElementById('weatherGrid');
+      try {
+        const res = await fetch('https://www.jma.go.jp/bosai/forecast/data/forecast/130000.json');
+        const data = await res.json();
+        const weekly = data[1];
+        const dates = weekly.timeSeries[0].timeDefines.slice(0, 3);
+        const tempsMin = weekly.timeSeries[1].areas[0].tempsMin.slice(0, 3);
+        const tempsMax = weekly.timeSeries[1].areas[0].tempsMax.slice(0, 3);
+        const pops = weekly.timeSeries[0].areas[0].pops.slice(0, 3);
+
+        const icons = pops.map(p => (parseInt(p || '0') >= 50 ? '🌧️' : parseInt(p || '0') >= 30 ? '⛅' : '☀️'));
+        const dayLabels = ['오늘', '내일', '모레'];
+
+        gridEl.innerHTML = dates.map((d, i) => {
+          const dt = new Date(d);
+          const label = `${dt.getMonth()+1}/${dt.getDate()} (${dayLabels[i] || ''})`;
+          const tMin = tempsMin[i] || '-';
+          const tMax = tempsMax[i] || '-';
+          const pop = pops[i] ? `강수 ${pops[i]}%` : '예보 확인';
+          return `<div class="w-box">
+            <div class="w-day">${label}</div>
+            <div class="w-icon">${icons[i]}</div>
+            <div class="w-temp">${tMin}° / ${tMax}°</div>
+            <div class="w-sub">${pop}</div>
+          </div>`;
+        }).join('');
+        statusEl.textContent = 'JMA 실시간 연동됨';
+      } catch (e) {
+        statusEl.textContent = '기상청 링크 참조';
+        gridEl.innerHTML = `
+          <div class="w-box"><div class="w-day">12/28 (월)</div><div class="w-icon">☀️</div><div class="w-temp">3° / 11°</div><div class="w-sub">예상치</div></div>
+          <div class="w-box"><div class="w-day">12/29 (화)</div><div class="w-icon">⛅</div><div class="w-temp">2° / 10°</div><div class="w-sub">예상치</div></div>
+          <div class="w-box"><div class="w-day">12/30 (수)</div><div class="w-icon">☀️</div><div class="w-temp">3° / 12°</div><div class="w-sub">예상치</div></div>
+        `;
+      }
+    }
+    loadJmaWeather();
+
+    const checkboxes = document.querySelectorAll('#checklistContainer input[type="checkbox"]');
+    const checkCount = document.getElementById('checkCount');
+    const checkBar = document.getElementById('checkBar');
+    const STORAGE_KEY = 'tokyo_trip_checklist_2026_v6';
+
+    function loadChecklist() {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      checkboxes.forEach(cb => {
+        cb.checked = !!saved[cb.dataset.id];
+        cb.closest('.check-item').classList.toggle('done', cb.checked);
+      });
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const total = checkboxes.length;
+      const done = Array.from(checkboxes).filter(cb => cb.checked).length;
+      checkCount.textContent = `${done}/${total}`;
+      checkBar.style.width = `${(done / total) * 100}%`;
+    }
+
+    checkboxes.forEach(cb => {
+      cb.addEventListener('change', () => {
+        cb.closest('.check-item').classList.toggle('done', cb.checked);
+        const state = {};
+        checkboxes.forEach(item => state[item.dataset.id] = item.checked);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        updateProgress();
+      });
+    });
+
+    loadChecklist();
+  </script>
+</body>
+</html>
